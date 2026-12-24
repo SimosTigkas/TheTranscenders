@@ -1,4 +1,4 @@
-import { authFetch, handleCredentialResponse } from "../auth.js";
+import { authFetch, handleCredentialResponse, hideRegisterQr } from "../auth.js";
 
 export default class
 {
@@ -36,11 +36,7 @@ export default class
 
 	async setContent(content)
 	{
-		const qr = document.getElementById("twofa-qr");
-		if (qr) {
-		  qr.style.display = "none";
-		  qr.src = "";
-		}
+		hideRegisterQr();
 
 		document.querySelector("#content").style.opacity = 0;
 

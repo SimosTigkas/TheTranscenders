@@ -13,6 +13,11 @@ export function getCookie(name) {
 	return cookieValue;
 }
 
+export function hideRegisterQr() {
+	document.getElementById("register-qr-overlay").style.display = "none";
+	document.getElementById("register-qr").removeAttribute("src");
+}
+
 export async function register_func(user, pwd) {
 	try {
 		const response = await authFetch("/pong_api/pong_register/", {
@@ -46,9 +51,12 @@ export async function register_func(user, pwd) {
 
 		if (response.ok) {
 			const data = await response.json();
-		const qr = document.getElementById("twofa-qr");
-			qr.src = "data:image/png;base64," + data.qr_code;
-			qr.style.display = "block";
+			const overlay = document.getElementById("register-qr-overlay");
+			const closeButton = document.getElementById("register-qr-close");
+			document.getElementById("register-qr").src = "data:image/png;base64," + data.qr_code;
+			closeButton.onclick = hideRegisterQr;
+			overlay.style.display = "flex";
+			closeButton.focus();
 		}
 		} catch (err) {
 		showErrorMessage(`Registration error: ${err.message}`, 0);
