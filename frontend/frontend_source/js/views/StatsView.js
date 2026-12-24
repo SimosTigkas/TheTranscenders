@@ -209,14 +209,6 @@ const content = `
                 position: relative;
                 overflow: visible;
             }
-            .stats-card {
-                border: 3px solid var(--border-color);
-                background-color: var(--bg-secondary);
-                border-radius: 10px;
-                height: 90vh;
-                padding: 1rem;
-                font-size: var(--base-font-size);
-            }
         </style>
         <div class="stats-container my-2">
             <div class="stats-card text-center">

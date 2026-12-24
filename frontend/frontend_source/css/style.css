@@ -1,9 +1,8 @@
-@import url('https://fonts.googleapis.com/css?family=Press+Start+2P');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;500;700&display=swap');
 
 :root {
     --base-font-size: 20px;
     --settings-form-size: 100%;
-    font-family: 'Quicksand', sans-serif;
     --transition-speed: 600ms;
     --player-box-size: 220px;
     --player-container-size: 600px;
@@ -28,7 +27,7 @@
 
 [data-font-size="large"] {
     --base-font-size: 24px;
-    --player-box-size: calc(220px * 1);
+    --player-box-size: 220px; /* two boxes per row only fit at this size */
     --player-container-size: calc(600px * 1.3);
 	--general-container-width: calc(600px * 1.15);
 }
@@ -97,12 +96,21 @@ html {
     margin-right: 5px;
 }
 
-/* StatsView Styles */
-body, html {
-    height: 100vh;
+/* Page layout: #content is centred, and the page scrolls when it doesn't fit */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
-    overflow: hidden; /* Prevent scrolling */
+    font-family: 'Quicksand', sans-serif;
 }
+
+/* The arrow keys control the game, so they must not scroll the page */
+body:has(#pong) {
+    overflow: hidden;
+}
+
+/* StatsView Styles */
 
 .stats-title {
     color: var(--text-primary);
@@ -113,8 +121,8 @@ body, html {
     border: 3px solid var(--border-color);
     background-color: var(--bg-secondary);
     border-radius: 10px;
-    height: 90vh;
-    padding: 1.5rem !important;
+    min-height: 90vh;
+    padding: 1.5rem;
     font-size: var(--base-font-size);
 }
 
@@ -125,7 +133,7 @@ body {
 
 body::before {
     content: "";
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
@@ -189,7 +197,7 @@ body::before {
     position: absolute;
     top: 50%;
     right: 8px;
-    transform: translateY(-40%);
+    transform: translateY(-50%);
     color: var(--text-secondary);
     font-size: var(--base-font-size);
 }
@@ -311,10 +319,8 @@ a {
     display: flex;
     justify-content: center;
     align-items: center;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    position: relative;
+    margin: auto;
     text-align: center;
     transition: opacity 0.4s ease-in-out;
     font-size: var(--base-font-size);
@@ -345,7 +351,7 @@ a {
     position: absolute;
     top: 10px;
     left: 0;
-    width: 50%;
+    width: 100%;
     height: 50%;
     background-color: var(--bg-secondary);
     display: flex;
@@ -375,6 +381,12 @@ a {
     font-size: var(--base-font-size);
 }
 
+/* Teal backgrounds are dark in both themes */
+#content .card label,
+#content .teal-box label {
+    color: #ffffff;
+}
+
 #content select {
     max-width: 220px;
     background-color: var(--bg-primary);
@@ -392,6 +404,7 @@ a {
 
 .game-card {
     background-color: var(--bg-secondary-game) !important;
+    color: #000000;
     box-shadow: 0px 0px 5px var(--border-color) !important;
     border-radius: 24px;
     font-size: var(--base-font-size);
@@ -487,6 +500,7 @@ a {
 
 .card {
     background-color: var(--bg-tertiary) !important;
+    color: #ffffff;
     box-shadow: 0 0 20px var(--border-color) !important;
     font-size: var(--base-font-size);
 }
@@ -499,23 +513,10 @@ a {
 }
 
 /* Statistics View Style */
-.stats-card {
-    border: 3px solid var(--border-color);
-    background-color: var(--bg-secondary);
-    border-radius: 10px;
-    height: 80vh;
-    padding: 1rem;
-    font-size: var(--base-font-size);
-}
-
 .stats-container {
-    padding: 7rem;
+    padding: 0 7rem;
+    width: 50vw;
     min-width: 850px;
-    font-size: var(--base-font-size);
-}
-
-.text-teal {
-    color: var(--bg-tertiary) !important;
     font-size: var(--base-font-size);
 }
 
@@ -632,6 +633,7 @@ a {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 0 20px;
     width: var(--player-box-size);
     height: var(--player-box-size);
     border: 3px solid var(--bg-accent);
@@ -647,7 +649,6 @@ a {
 
 .player-box:hover {
     transform: scale(1.03);
-    padding: 20px;
     background-color: var(--bg-primary);
 }
 
@@ -699,10 +700,6 @@ a {
 }
 
 .player-box:hover .player-name {
-    display: none;
-}
-
-.player-box:hover .player-avatar {
     display: none;
 }
 
